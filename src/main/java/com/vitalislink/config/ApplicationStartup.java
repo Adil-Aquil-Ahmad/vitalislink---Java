@@ -17,12 +17,17 @@ public class ApplicationStartup {
     @Value("${app.admin.email:admin@vitalislink.com}")
     private String adminEmail;
     
-    @Value("${app.admin.password:***REMOVED***}")
+    @Value("${app.admin.password:}")
     private String adminPassword;
     
     @EventListener(ApplicationReadyEvent.class)
     public void onApplicationReady() {
-        // Create admin user if it doesn't exist
+        // Create admin user if it doesn't exist. There is no default password:
+        // set ADMIN_PASSWORD in the environment, or no admin is created.
+        if (adminPassword == null || adminPassword.isBlank()) {
+            System.out.println("ADMIN_PASSWORD is not set; skipping default admin creation.");
+            return;
+        }
         if (userService.getUserByEmail(adminEmail).isEmpty()) {
             User adminUser = new User();
             adminUser.setEmail(adminEmail);

@@ -85,3 +85,17 @@ VitalisLinkJava/
 ### Conclusion
 
 This structure provides a solid foundation for converting the Python project into a Java application. You can expand upon this structure as needed based on the specific requirements of your project.
+### Configuration
+
+Credentials are read from environment variables, never from the repository:
+
+| Variable | Used for |
+| --- | --- |
+| `MAIL_USERNAME` | Gmail address that sends booking confirmations |
+| `MAIL_PASSWORD` | Gmail app password for that address |
+| `ADMIN_PASSWORD` | Password for the admin account created on first start (no admin is created if unset) |
+
+```bash
+export MAIL_USERNAME=you@gmail.com MAIL_PASSWORD=... ADMIN_PASSWORD=...
+./mvnw spring-boot:run
+```
